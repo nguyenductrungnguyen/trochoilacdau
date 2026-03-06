@@ -140,16 +140,17 @@
         }
 
         #question-display {
-            font-size: 32px;
+            font-size: 26px; /* Giảm font chữ một chút vì câu hỏi Hóa học khá dài */
             font-weight: 800;
             text-align: center;
-            min-height: 120px;
+            min-height: 150px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-shadow: 1px 2px 5px rgba(0,0,0,0.3);
             margin-bottom: 20px;
             color: #fff;
+            padding: 0 10px;
         }
 
         #status { 
@@ -186,9 +187,8 @@
     <div id="menu-screen" class="screen active-screen">
         <h1>🎮 TRẮC NGHIỆM ĐÚNG SAI LẮC ĐẦU</h1>
         <div class="glass-panel btn-container">
-            <h2 style="margin-top:0;">Chào mừng đến với trò chơi của chúng ta!</h2>
-            <p style="font-size: 18px; margin-bottom: 30px;">Hệ thống sẽ theo dõi chuyển động khuôn mặt của bạn.
-            </p>
+            <h2 style="margin-top:0;">Chào mừng đến với lớp học tương tác!</h2>
+            <p style="font-size: 18px; margin-bottom: 30px;">Hệ thống sẽ theo dõi chuyển động khuôn mặt của bạn.</p>
             <button type="button" class="btn-primary" onclick="tryStartGame()">▶ Khởi Động Camera</button>
             <button type="button" class="btn-primary" onclick="switchScreen('add-screen')">➕ Quản Lý Câu Hỏi</button>
         </div>
@@ -268,18 +268,25 @@
         let questions = [];
         
         function loadQuestionsFromStorage() {
-            // Đổi key lưu trữ thành v2 để xóa sạch câu hỏi mặc định cũ của bạn
-            let savedData = localStorage.getItem('myQuizQuestions_v2');
+            // Đã đổi key thành v4 để nạp bộ 5 câu Hóa học mặc định
+            let savedData = localStorage.getItem('myQuizQuestions_v4');
             if (savedData) {
                 questions = JSON.parse(savedData);
             } else {
-                questions = []; // Bắt đầu với mảng rỗng
+                // 5 CÂU HỎI MẶC ĐỊNH MỚI
+                questions = [
+                    { text: "Cho vài giọt dung dịch sulfuric acid đặc vào đường saccharose, thấy đường nhanh chóng hóa đen, sau đó khối rắn tăng thể tích rất nhanh và có thoát khí mùi hắc (SO2).", answer: true },
+                    { text: "Khi bị bỏng bởi H2SO4 đặc cần nhanh chóng rửa sạch vị trí dính acid nhiều lần với dung dịch sodium hydroxide (NaOH), sau đó băng bó tạm thời bằng băng sạch rồi đến ngay cơ sở y tế gần nhất.", answer: false },
+                    { text: "Cho mẫu giấy quỳ tím vào dung dịch sulfuric acid loãng, thấy giấy quỳ chuyển sang màu đỏ.", answer: true },
+                    { text: "Cho một đinh sắt (iron, đã cạo sạch gỉ) vào dung dịch sulfuric acid đặc nóng, thấy miếng sắt tan đồng thời có bọt khí H2 thoát ra.", answer: false },
+                    { text: "Thuốc thử nhận biết sulfuric acid và muối sulfate là ion Ba2+ trong BaCl2, Ba(OH)2, Ba(NO3)2.", answer: true }
+                ];
                 saveQuestionsToStorage();
             }
         }
 
         function saveQuestionsToStorage() {
-            localStorage.setItem('myQuizQuestions_v2', JSON.stringify(questions));
+            localStorage.setItem('myQuizQuestions_v4', JSON.stringify(questions));
         }
 
         loadQuestionsFromStorage();
@@ -303,7 +310,6 @@
             if (screenId === 'add-screen') renderQuestions();
         }
 
-        // KIỂM TRA TRƯỚC KHI CHƠI
         function tryStartGame() {
             if (questions.length === 0) {
                 alert("❌ BẠN CHƯA CÓ CÂU HỎI NÀO!\nVui lòng vào mục 'Quản Lý Câu Hỏi' để thêm ít nhất 1 câu hỏi trước khi chơi.");
